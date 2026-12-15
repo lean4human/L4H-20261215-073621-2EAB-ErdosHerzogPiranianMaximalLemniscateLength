@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\in\\mathbb{N}$ with $n\\ge 1$, and let $f\\in\\mathbb{C}[z]$ be monic of degree $n$.",
+      "id": "same-degree-domain",
+      "lean_fragment": "∀ (n : ℕ), 1 ≤ n → ∀ (p : ℂ[X]), p.Monic → p.natDegree = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $L(f)=\\mathcal{H}^1(\\{z\\in\\mathbb{C}:\\lvert f(z)\\rvert=1\\})$ 为单位等模线的长度，其中 $\\mathcal{H}^1$ 是一维豪斯多夫测度。",
+      "id": "unit-lemniscate-length",
+      "lean_fragment": "noncomputable def unitLemniscateLength (p : ℂ[X]) : ENNReal :=\n  μH[1] {z : ℂ | ‖p.eval z‖ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, does $L(f)\\le L(z^n-1)$ hold for every such $f$?",
+      "id": "maximal-length-comparison",
+      "lean_fragment": "unitLemniscateLength p ≤ unitLemniscateLength (X ^ n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f63ab090b29aa55f0c1424902f7890410079201",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the first question of Problem 12 as a universal comparison with an admissible polynomial of the same degree. A single admissible polynomial with greater length would refute it.",
+      "credit": "Paul Erdős, Fritz Herzog, and George Piranian posed the question in 1958. The linear case follows from translation. Alexandre Eremenko and Walter Hayman proved the quadratic case, and Terence Tao proved the comparison for all sufficiently large degrees.",
+      "motivation": "Find the exact maximum length of a unit lemniscate at each positive degree.",
+      "statement": "For every positive integer $n$, does $z^n-1$ have the longest unit lemniscate among monic complex polynomials of degree $n$? In other words, does $L(f)\\le L(z^n-1)$ hold for every such $f$?",
+      "title": "The Erdős–Herzog–Piranian conjecture on the maximal length of a polynomial unit lemniscate"
+    },
+    "zh": {
+      "contribution": "冻结命题以同次数的一个合格多项式为基准，形式化第 12 题第一问。任何一条合格且严格更长的等模线都可否证该命题。",
+      "credit": "Paul Erdős、Fritz Herzog 和 George Piranian 于 1958 年提出此问。一次情形由单位圆的平移得到。Alexandre Eremenko 和 Walter Hayman 证明了二次情形，Terence Tao 证明了充分大次数的情形。",
+      "motivation": "确定每个正次数下首一复多项式单位等模线的最大长度。",
+      "statement": "对每个正整数 $n$，在所有 $n$ 次首一复多项式中，$z^n-1$ 的单位等模线是否最长？也就是说，每个这样的 $f$ 是否都满足 $L(f)\\le L(z^n-1)$？",
+      "title": "关于首一多项式单位等模线最大长度的 Erdős–Herzog–Piranian 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-073621-2EAB-ErdosHerzogPiranianMaximalLemniscateLength",
+  "review_scope": {
+    "boundary_cases": "n=1 正常纳入，任意一次首一多项式的等模线长为 2π。n=0 排除，此时首一常数 1 的单位水平集为全平面，X ^ 0 - 1 的单位水平集为空。",
+    "correspondence": {
+      "conclusion": "每个合格 f 的单位等模线长度至多为同次多项式 zⁿ−1 的单位等模线长度。",
+      "correspondence": "p.Monic 与 p.natDegree = n 表示原刊固定次数的首一族。‖p.eval z‖ = 1 与印刷水平值相同，μH[1] 量取该点集的一维长度，结论保留 ≤ 和比较对象 X ^ n - 1。",
+      "definitions": "原刊第 125 页公式（1）的 f 是首一复多项式。单位等模线是满足 |f(z)|=1 的复平面点集。整条曲线长度由一维 Hausdorff 测度表示。",
+      "hypotheses": "n 为正整数，f 为首一复多项式且次数恰为 n。根可重复并可位于任意复平面位置。",
+      "reviewer": "site-review-hHCXlA-NPsd1p9OMmHUZgBJQyAb6AhzoeCTfFCeBFQM",
+      "scope": "覆盖所有正次数的第一问。第二问以严格次水平集连通为条件，第三问另限制根位于开单位圆盘 D。",
+      "source_statement": "Erdős–Herzog–Piranian (1958)，第 6 节末，印刷第 142 页（PDF 第 18 页），Problem 12 第一问。“For fixed degree n of f, is the length of the lemniscate |f(z)| = 1 greatest in the case where f(z) = zⁿ − 1?”"
+    },
+    "dependencies": "Target.lean 导入 Mathlib，使用复数模、Polynomial.eval、Monic、natDegree 和 μH[1]。固定 Formal Conjectures 的对应定义和量词为文本交叉证据。",
+    "domains": "次数取自然数，系数和曲线点取复数，长度取扩展非负实数。多项式变量的 n 次幂减 1 在同一复多项式环内解释。",
+    "nonvacuity": "X ^ n - 1 在每个 n≥1 都首一且次数为 n，因此基准长度可达到。也允许 p=X ^ n，此时等模线是单位圆。",
+    "preparer": "site-publication-3f63ab090b29aa55f0c1424902f7890410079201",
+    "reviewer": "site-review-hHCXlA-NPsd1p9OMmHUZgBJQyAb6AhzoeCTfFCeBFQM",
+    "source_sha256": "17c7afb0465fd8b7a45aeeef56c8f0c32b8265f4694c8aa21955c2b951dc8677",
+    "target_digest": "3630d68fe7f7ea839bb48c8737edf0e33e95efc0977f6d9455a12f363838dfc7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Fritz Herzog",
+      "George Piranian"
+    ],
+    "locator": "§6, printed p. 142 (PDF p. 18), Problem 12, first question. §1, p. 125, equation (1) specifies the monic polynomial family.",
+    "path": "README.md",
+    "prior_credit": "Erdős, Herzog and Piranian posed the question. The linear case follows from translation of the unit circle. Eremenko and Hayman settled the quadratic case. Terence Tao proved the inequality for all sufficiently large degrees. 原问由三位论文作者提出。一次情形由单位圆平移得到。Eremenko 与 Hayman 证明了二次情形，Terence Tao 证明了充分大次数的情形。",
+    "revision": "3f63ab090b29aa55f0c1424902f7890410079201",
+    "sha256": "17c7afb0465fd8b7a45aeeef56c8f0c32b8265f4694c8aa21955c2b951dc8677"
+  },
+  "source_digest": "17c7afb0465fd8b7a45aeeef56c8f0c32b8265f4694c8aa21955c2b951dc8677",
+  "sources": {
+    "README.md": {
+      "sha256": "17c7afb0465fd8b7a45aeeef56c8f0c32b8265f4694c8aa21955c2b951dc8677"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped MeasureTheory\n\nnoncomputable def unitLemniscateLength (p : ℂ[X]) : ENNReal :=\n  μH[1] {z : ℂ | ‖p.eval z‖ = 1}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (p : ℂ[X]), p.Monic → p.natDegree = n →\n    unitLemniscateLength p ≤ unitLemniscateLength (X ^ n - 1)\n",
+    "state": "preparing",
+    "target_digest": "3630d68fe7f7ea839bb48c8737edf0e33e95efc0977f6d9455a12f363838dfc7"
+  },
+  "target_id": "proposition"
+}
