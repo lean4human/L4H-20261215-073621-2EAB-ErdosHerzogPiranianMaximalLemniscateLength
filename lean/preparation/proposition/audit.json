@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 纳入。n=0 与零多项式排除。",
+      "clause": "same-degree-domain",
+      "conclusion": "该量词与假设指定参加同次最大值比较的完整多项式族。",
+      "definitions": "ℂ[X] 对应复系数多项式，Monic 对应公式（1）的首项系数 1，natDegree = n 固定次数。",
+      "dependencies": "原刊第 125 页公式（1），第 142 页第一问，以及 Mathlib 的 Polynomial.Monic 与 natDegree。",
+      "hypotheses": "p.Monic 与 p.natDegree = n 同时适用，根按重数计入，无额外位置或连通条件。",
+      "nonvacuity": "对每个允许的 n，X ^ n 与 X ^ n - 1 均属于这一族。",
+      "quantifiers": "∀ n 在 1≤n 后量化所有 p，表示先固定任意正次数，再比较该次数的所有合格多项式。",
+      "scope_and_credit": "原刊由 Erdős、Herzog 和 Piranian 提问，冻结量词保持其对任意固定次数的比较范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "定义保留临界点上的水平值 1，也允许多支相交。有限个交点对一维测度的贡献为零。",
+      "clause": "unit-lemniscate-length",
+      "conclusion": "测量整条单位等模线，比较两边使用同一定义。",
+      "definitions": "‖p.eval z‖ 是 |p(z)|。集合由 =1 给出，μH[1] 为这一集合的一维 Hausdorff 测度，与等模线弧长相符。",
+      "dependencies": "印刷第 142 页 |f(z)|=1，Mathlib 的 eval 和 μH[1]，固定上游 FormalConjectures/ErdosProblems/114.lean 第 39–43 行。",
+      "hypotheses": "长度定义自身适用于所有 p，主命题另外施加正次数与首一条件。",
+      "nonvacuity": "p=X ^ n 且 n≥1 时水平集为单位圆，长度为 2π。",
+      "quantifiers": "定义适用于任意复多项式 p，并取遍复平面中的 z。",
+      "scope_and_credit": "测量对象来自第一问。第二问的严格次水平集用于其自身的连通条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许等号及并列极值。n=1 时所有单位等模线长度相等。",
+      "clause": "maximal-length-comparison",
+      "conclusion": "所有竞争者的长度至多为基准长度，基准自身可达到。严格反向不等式否证命题。",
+      "definitions": "X ^ n - 1 表示 zⁿ−1，比对两边的一维长度。",
+      "dependencies": "原刊第 142 页第一问及冻结 Target.lean 的 wishpool_target_prop。",
+      "hypotheses": "正次数、首一、同次数三项均来自前置量词。",
+      "nonvacuity": "可将 X ^ n - 1 代入 p 得到等号，两侧基准系数、次数和水平值都固定。",
+      "quantifiers": "对每个允许 n 及该次数的每个合格 p 作同一个 ≤ 比较。",
+      "scope_and_credit": "Eremenko–Hayman 覆盖 n=2，Tao 覆盖充分大 n，平移解释 n=1。固定引文提供这些范围的证据。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a14f82cc82630a74dcaa9b5cae8c3d59002f62ccc0552fd880f879f740bb85e",
+  "repository": "lean4human/L4H-20261215-073621-2EAB-ErdosHerzogPiranianMaximalLemniscateLength",
+  "reviewer_operation": "site-review-hHCXlA-NPsd1p9OMmHUZgBJQyAb6AhzoeCTfFCeBFQM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印刷第 125 页通用的乘积形式和第 142 页第一句合在一起确定整族同次比较。任取正次数后，对全部首一竞争者给出长度上界，且 zⁿ−1 本身取等，足以回答原问为是。否定全称命题给出某个合格次数和一个严格更长的竞争者，足以回答原问为否。原文只问是否最长，因此无需额外刻画并列极值者。另一句的连通下界和末句的根域下确界属于各自独立的问题。",
+  "source_digest": "17c7afb0465fd8b7a45aeeef56c8f0c32b8265f4694c8aa21955c2b951dc8677",
+  "target_id": "proposition"
+}
